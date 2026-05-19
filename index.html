@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Efectul Laser</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins', sans-serif;
+      background:#050816;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      width:200%;
+      height:200%;
+      background:
+      radial-gradient(circle at center, rgba(0,255,255,0.12), transparent 20%),
+      radial-gradient(circle at 30% 70%, rgba(255,0,255,0.1), transparent 20%),
+      radial-gradient(circle at 70% 20%, rgba(0,255,100,0.1), transparent 20%);
+      animation:moveBg 18s linear infinite;
+      z-index:-1;
+    }
+
+    @keyframes moveBg{
+      0%{transform:translate(0,0);}
+      50%{transform:translate(-10%,-10%);}
+      100%{transform:translate(0,0);}
+    }
+
+    nav{
+      width:100%;
+      padding:20px 10%;
+      position:fixed;
+      top:0;
+      background:rgba(0,0,0,0.4);
+      backdrop-filter:blur(10px);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      z-index:1000;
+    }
+
+    nav h1{
+      color:#00ffff;
+      font-size:28px;
+      text-shadow:0 0 15px cyan;
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:25px;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:white;
+      transition:0.3s;
+      font-weight:500;
+    }
+
+    nav ul li a:hover{
+      color:#00ffff;
+    }
+
+    section{
+      min-height:100vh;
+      padding:120px 10%;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+    }
+
+    .hero{
+      text-align:center;
+      position:relative;
+    }
+
+    .laser-line{
+      width:80%;
+      height:4px;
+      background:linear-gradient(90deg, transparent, cyan, white, cyan, transparent);
+      margin:30px auto;
+      box-shadow:0 0 25px cyan;
+      animation:pulse 2s infinite alternate;
+    }
+
+    @keyframes pulse{
+      from{opacity:0.4;}
+      to{opacity:1;}
+    }
+
+    .hero h2{
+      font-size:70px;
+      color:#00ffff;
+      margin-bottom:20px;
+      text-shadow:0 0 25px cyan;
+    }
+
+    .hero p{
+      max-width:850px;
+      margin:auto;
+      font-size:22px;
+      line-height:1.7;
+      color:#d8d8d8;
+    }
+
+    .btn{
+      display:inline-block;
+      margin-top:35px;
+      padding:15px 35px;
+      border-radius:40px;
+      background:linear-gradient(45deg,#00ffff,#8a2be2);
+      color:white;
+      text-decoration:none;
+      font-weight:bold;
+      transition:0.3s;
+      box-shadow:0 0 20px rgba(0,255,255,0.5);
+    }
+
+    .btn:hover{
+      transform:scale(1.08);
+    }
+
+    .title{
+      font-size:45px;
+      color:#00ffff;
+      margin-bottom:30px;
+      text-align:center;
+      text-shadow:0 0 15px cyan;
+    }
+
+    .content{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:40px;
+      align-items:center;
+    }
+
+    .content img{
+      width:100%;
+      border-radius:20px;
+      transition:0.4s;
+      box-shadow:0 0 25px rgba(0,255,255,0.3);
+    }
+
+    .content img:hover{
+      transform:scale(1.03);
+    }
+
+    .text{
+      font-size:18px;
+      line-height:1.9;
+      color:#e7e7e7;
+    }
+
+    .text b{
+      color:#00ffff;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+      margin-top:40px;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.1);
+      padding:30px;
+      border-radius:20px;
+      transition:0.4s;
+      backdrop-filter:blur(10px);
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+      border-color:#00ffff;
+      box-shadow:0 0 25px rgba(0,255,255,0.3);
+    }
+
+    .card h3{
+      color:#00ffff;
+      margin-bottom:15px;
+      font-size:24px;
+    }
+
+    .highlight{
+      background:rgba(0,255,255,0.08);
+      border-left:4px solid cyan;
+      padding:20px;
+      border-radius:15px;
+      margin-top:25px;
+    }
+
+    footer{
+      text-align:center;
+      padding:30px;
+      background:#02040d;
+      color:#aaa;
+    }
+
+    @media(max-width:768px){
+      .hero h2{
+        font-size:48px;
+      }
+
+      nav{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <h1>LASER</h1>
+
+    <ul>
+      <li><a href="#home">Acasă</a></li>
+      <li><a href="#ceeste">Ce este?</a></li>
+      <li><a href="#functionare">Funcționare</a></li>
+      <li><a href="#tipuri">Tipuri</a></li>
+      <li><a href="#utilizari">Utilizări</a></li>
+      <li><a href="#avantaje">Avantaje</a></li>
+      <li><a href="#viitor">Viitor</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero" id="home">
+    <h2>Efectul Laser</h2>
+
+    <div class="laser-line"></div>
+
+    <p>
+      Laserul este una dintre cele mai spectaculoase invenții ale lumii moderne.
+      De la medicină și industrie până la internet, cercetare spațială și divertisment,
+      tehnologia laser a schimbat radical modul în care oamenii folosesc lumina.
+    </p>
+
+    <a href="#ceeste" class="btn">Descoperă mai mult</a>
+  </section>
+
+  <section id="ceeste">
+    <h2 class="title">Ce este laserul?</h2>
+
+    <div class="content">
+      <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop" alt="Imagine tehnologie laser">
+
+      <div class="text">
+        <p>
+          Cuvântul <b>LASER</b> provine din expresia engleză
+          <b>Light Amplification by Stimulated Emission of Radiation</b>,
+          adică „amplificarea luminii prin emisie stimulată de radiație”.
+        </p>
+
+        <br>
+
+        <p>
+          Laserul produce un fascicul de lumină foarte concentrat, puternic și precis.
+          Spre deosebire de lumina normală, care se împrăștie în toate direcțiile,
+          lumina laser este direcționată într-o singură rază îngustă.
+        </p>
+
+        <br>
+
+        <p>
+          Primul laser funcțional a fost realizat în anul 1960 de fizicianul
+          Theodore Maiman. De atunci, laserul a devenit o tehnologie esențială
+          în numeroase domenii.
+        </p>
+
+        <div class="highlight">
+          Laserul nu este doar o rază luminoasă, ci o formă de energie controlată
+          cu foarte mare precizie.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="functionare">
+    <h2 class="title">Cum funcționează laserul?</h2>
+
+    <div class="content">
+      <div class="text">
+        <p>
+          Funcționarea laserului se bazează pe fenomenul numit
+          <b>emisie stimulată</b>. Atomii unui material sunt stimulați cu ajutorul
+          unei surse de energie, iar apoi eliberează fotoni, adică particule de lumină.
+        </p>
+
+        <br>
+
+        <p>
+          Acești fotoni se deplasează în aceeași direcție și au aceeași lungime de undă.
+          Din acest motiv, lumina laser este coerentă, foarte intensă și poate fi
+          focalizată pe o suprafață foarte mică.
+        </p>
+
+        <br>
+
+        <p>
+          În interiorul unui dispozitiv laser există de obicei un mediu activ,
+          o sursă de energie și două oglinzi. Lumina este reflectată între oglinzi
+          până când devine suficient de puternică pentru a ieși sub forma unei raze laser.
+        </p>
+      </div>
+
+      <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?q=80&w=1200&auto=format&fit=crop" alt="Rază laser">
+    </div>
+  </section>
+
+  <section id="tipuri">
+    <h2 class="title">Tipuri de lasere</h2>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Laser cu gaz</h3>
+        <p>
+          Folosește gaze precum heliu, neon sau dioxid de carbon.
+          Este utilizat în laboratoare, industrie și sisteme optice.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Laser solid</h3>
+        <p>
+          Utilizează cristale sau materiale solide. Produce energie mare și
+          este folosit în medicină, industrie și cercetare.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Laser semiconductor</h3>
+        <p>
+          Este foarte răspândit în tehnologia modernă. Se găsește în imprimante,
+          cititoare de coduri de bare, telecomunicații și dispozitive electronice.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Laser cu fibră optică</h3>
+        <p>
+          Este folosit pentru comunicații rapide și pentru transmiterea datelor
+          pe distanțe mari, cu pierderi foarte mici de semnal.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="utilizari">
+    <h2 class="title">Utilizările laserului</h2>
+
+    <div class="content">
+      <div class="text">
+        <p>
+          Laserul are numeroase utilizări în viața de zi cu zi și în domenii
+          foarte avansate ale științei.
+        </p>
+
+        <br>
+
+        <p>✔ În medicină este folosit pentru operații precise, tratamente oftalmologice și dermatologie.</p>
+        <br>
+        <p>✔ În industrie este utilizat pentru tăiere, sudare, gravare și măsurători exacte.</p>
+        <br>
+        <p>✔ În telecomunicații ajută la transmiterea rapidă a informațiilor prin fibră optică.</p>
+        <br>
+        <p>✔ În magazine este folosit la scanarea codurilor de bare.</p>
+        <br>
+        <p>✔ În divertisment apare în spectacole de lumini, concerte și efecte speciale.</p>
+      </div>
+
+      <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=1200&auto=format&fit=crop" alt="Utilizări laser în tehnologie">
+    </div>
+  </section>
+
+  <section id="avantaje">
+    <h2 class="title">Avantaje și dezavantaje</h2>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Avantaje</h3>
+        <p>
+          • Precizie foarte mare
+          <br><br>
+          • Viteză ridicată de lucru
+          <br><br>
+          • Poate fi folosit în medicină fără contact direct
+          <br><br>
+          • Permite transmiterea rapidă a informațiilor
+          <br><br>
+          • Are aplicații în multe domenii
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Dezavantaje</h3>
+        <p>
+          • Costurile echipamentelor pot fi ridicate
+          <br><br>
+          • Necesită protecție specială pentru ochi
+          <br><br>
+          • Poate produce arsuri dacă este folosit greșit
+          <br><br>
+          • Unele dispozitive laser sunt complexe și greu de întreținut
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Curiozități</h3>
+        <p>
+          • Laserul poate măsura distanța până la Lună
+          <br><br>
+          • Este folosit în imprimante și cititoare de discuri
+          <br><br>
+          • În chirurgie, laserul poate înlocui bisturiul
+          <br><br>
+          • Internetul rapid se bazează pe transmisii optice
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="viitor">
+    <h2 class="title">Viitorul tehnologiei laser</h2>
+
+    <div class="content">
+      <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1200&auto=format&fit=crop" alt="Viitorul tehnologiei laser">
+
+      <div class="text">
+        <p>
+          În viitor, tehnologia laser va deveni și mai importantă.
+          Cercetătorii dezvoltă lasere tot mai puternice și mai precise,
+          capabile să ajute în medicină, comunicații, securitate, cercetare
+          și explorarea spațiului.
+        </p>
+
+        <br>
+
+        <p>
+          Laserul ar putea fi folosit pentru internet mai rapid, tratamente medicale
+          mai sigure, imprimare 3D avansată și sisteme de orientare pentru nave
+          spațiale.
+        </p>
+
+        <div class="highlight">
+          Efectul laser demonstrează cât de importantă este lumina în progresul
+          tehnologic al omenirii.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 | Proiect realizat pentru atestat – Efectul Laser
+  </footer>
+
+</body>
+</html>
